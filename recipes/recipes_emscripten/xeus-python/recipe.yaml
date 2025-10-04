@@ -17,13 +17,14 @@ requirements:
   - ${{ compiler("cxx") }}
   - cmake
   - ninja
+  #- cross-python_emscripten-wasm32
   host:
   - python
   - libpython
   - nlohmann_json
-  - xeus =5.2.2
-  - xeus-lite =3.2.1
-  - pybind11
+  - xeus
+  - xeus-lite
+  - pybind11=2.13.6
   - pybind11_json
   - xtl
   - pyjs >=2,<3

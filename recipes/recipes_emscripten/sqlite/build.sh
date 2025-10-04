@@ -16,9 +16,9 @@ emconfigure  ./configure --prefix=${PREFIX} \
             --enable-threadsafe \
             --enable-shared=no \
             --disable-tcl \
-            CFLAGS="${CFLAGS} -I${PREFIX}/include -fPIC" \
-            LDFLAGS="${LDFLAGS} -L${PREFIX}/lib" \
-            CPPFLAGS="-DSQLITE_OMIT_POPEN"; \
+            CFLAGS="${CFLAGS} -I${PREFIX}/include -fPIC -sSHARED_MEMORY=1 -sWASMFS" \
+            LDFLAGS="${LDFLAGS} -L${PREFIX}/lib -sSHARED_MEMORY=1 -sWASMFS" \
+            CPPFLAGS="-DSQLITE_OMIT_POPEN -sSHARED_MEMORY=1  -sWASMFS"; \
 
 
 emmake make -j${CPU_COUNT} ${VERBOSE_AT}

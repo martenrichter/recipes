@@ -21,6 +21,7 @@ requirements:
   - cmake
   - ninja
   - python
+  - cross-python_emscripten-wasm32
   host:
   - python
   - pybind11

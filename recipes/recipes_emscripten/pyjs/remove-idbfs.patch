@@ -1,0 +1,9 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -136,7 +136,6 @@
+     PUBLIC "SHELL: --post-js pyjs_post.js"
+     PUBLIC "SHELL: --pre-js pyjs_pre.js"
+     PUBLIC "SHELL: -flto"
+-    PUBLIC "SHELL: -lidbfs.js"
+     PUBLIC "SHELL: -s WASM_BIGINT"
+ )

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-emconfigure ./Configure gcc -no-ui-console -DHAVE_FORK=0 -DOPENSSL_NO_SECURE_MEMORY -DNO_SYSLOG -fPIC -sWASM_BIGINT
+emconfigure ./Configure gcc -no-ui-console -DHAVE_FORK=0 -DOPENSSL_NO_SECURE_MEMORY -DNO_SYSLOG -fPIC -sWASM_BIGINT -sSHARED_MEMORY=1 -sWASMFS
 
 # if on a mac
 if [[ $(uname) == Darwin ]]; then
@@ -20,8 +20,8 @@ emar -d libcrypto.a liblegacy-lib-bn_asm.o liblegacy-lib-des_enc.o liblegacy-lib
 mkdir -p ${PREFIX}/include
 mkdir -p ${PREFIX}/lib 
 
-emcc -sSIDE_MODULE=1 libcrypto.a -o ${PREFIX}/lib/libcrypto.so -sWASM_BIGINT
-emcc -sSIDE_MODULE=1 libssl.a -o ${PREFIX}/lib/libssl.so -sWASM_BIGINT
+emcc -sSIDE_MODULE=1 libcrypto.a -o ${PREFIX}/lib/libcrypto.so -sWASM_BIGINT -sSHARED_MEMORY=1  -sWASMFS
+emcc -sSIDE_MODULE=1 libssl.a -o ${PREFIX}/lib/libssl.so -sWASM_BIGINT -sSHARED_MEMORY=1  -sWASMFS
 
 
 cp -r include/crypto  ${PREFIX}/include/crypto

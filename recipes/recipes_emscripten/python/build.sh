@@ -9,6 +9,10 @@ mkdir -p $PREFIX/lib
 mkdir -p $PREFIX/bin
 mkdir -p $PREFIX/etc/conda
 
+export CFLAGS="-sSHARED_MEMORY=1 -sWASMFS"
+export CXXFLAGS="-sSHARED_MEMORY=1 -sWASMFS"
+export LDFLAGS="-sWASMFS -sSHARED_MEMORY=1 -g"
+
 # Move all python package files to the build folder
 export BUILD=build/${PKG_VERSION}/Python-${PKG_VERSION}
 mkdir -p ${BUILD}

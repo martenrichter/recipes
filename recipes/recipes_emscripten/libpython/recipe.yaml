@@ -7,6 +7,10 @@ package:
 
 build:
   number: 1
+  script:
+    - export CXXFLAGS="${CXXFLAGS} -sWASMFS -sSHARED_MEMORY=1"
+    - export LDFLAGS="${LDFLAGS} -sWASMFS -sSHARED_MEMORY=1"
+    - ${{ PYTHON }} -m pip install . ${{ PIP_ARGS }}
 
 requirements:
   build:
